@@ -524,7 +524,7 @@ main{padding:10px!important}
 </aside>
 <main>
   <div id="mb-bar"><button type="button" id="mb-back">‹ Trang chủ</button><b id="mb-title">FITGON</b></div>
-  <div id="mb-hint" style="display:none!important"></div>
+  <div id="mb-hint">Xoay ngang điện thoại để xem và thao tác dễ hơn (nhớ tắt khóa xoay màn hình).</div>
   <header>
     <div>
       <h1 id="title">Bảng chấm công chi tiết</h1>
@@ -3304,6 +3304,7 @@ main{padding:10px!important}
     root.classList.toggle('mb-home', home);
     $('mb-title').textContent = home ? 'FITGON' : b.title;
     
+    orient(home ? 'portrait' : 'landscape');
     window.scrollTo(0, 0);
     grid();
   });
@@ -9648,6 +9649,38 @@ __CLOSE_SCRIPT__
   var w;
   new MutationObserver(function(){clearTimeout(w);w=setTimeout(run,60)}).observe(document.querySelector('main'),{childList:true,subtree:true});
   run();
+})();
+</script>
+<script>
+/* Thu nhỏ bảng rộng cho vừa chiều ngang màn hình (kể cả trong trang con) */
+(function(){
+  var seen=new WeakSet(),timer;
+  function fit(d){
+    d.querySelectorAll('table').forEach(function(t){
+      var box=t.parentElement;
+      if(!box||(t.parentElement.closest('table')))return;
+      var x=box.scrollLeft;
+      t.style.zoom='';
+      if(innerWidth>600&&box.clientWidth&&box.scrollWidth>box.clientWidth+1){
+        t.style.zoom=Math.max(.4,(box.clientWidth-2)/box.scrollWidth);
+      }
+      box.scrollLeft=x;
+    });
+  }
+  function watch(d){
+    if(!d||!d.body||seen.has(d.body))return;
+    seen.add(d.body);
+    new MutationObserver(later).observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+    later();
+  }
+  function all(){
+    fit(document);
+    document.querySelectorAll('iframe').forEach(function(f){try{var d=f.contentDocument;if(d&&d.body){watch(d);fit(d)}}catch(e){}});
+  }
+  function later(){clearTimeout(timer);timer=setTimeout(all,150)}
+  watch(document);
+  addEventListener('resize',later);
+  document.addEventListener('load',later,true);
 })();
 </script>
 </body>
