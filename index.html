@@ -442,6 +442,33 @@ html.mob .dt.sp-t colgroup,html.mob .dt.sp-t thead{display:none}
 html.mob .dt.sp-t tr{border-bottom:8px solid var(--bg)}
 html.mob .dt.sp-t td{border-right:0;padding:8px 12px}
 html.mob .sp-t .sp-in{max-width:none}
+/* ===== Tự co giãn theo màn hình điện thoại ===== */
+@media screen and (max-width:900px){
+.scroll{-webkit-overflow-scrolling:touch}
+header .tools{justify-content:flex-start;width:100%}
+th.name,td.name{min-width:104px;max-width:120px;padding:0 6px}
+.hm-cols>*{min-width:0}
+}
+@media screen and (max-width:600px){
+html:not(.mob) body{display:block;height:auto}
+html:not(.mob) aside{width:100%;padding:8px}
+html:not(.mob) nav{flex-direction:row;overflow-x:auto;margin-top:8px;padding-top:8px}
+html:not(.mob) nav button{white-space:nowrap}
+html:not(.mob) #tm-modal,html:not(.mob) #p-5.fs{left:0!important}
+main{padding:10px!important}
+.fg{grid-template-columns:1fr;padding:12px}
+.fg input,.fg select,.pi,.spi{font-size:16px}
+.bar{padding:10px}
+.hm-stats,html.mob .hm-stats{grid-template-columns:repeat(2,1fr)}
+.hm-go{grid-template-columns:1fr}
+.panel[style]{max-width:100%!important}
+.dt.cards,.dt.cards tbody,.dt.cards tfoot,.dt.cards tr,.dt.cards td{display:block;width:100%}
+.dt.cards thead,.dt.cards colgroup{display:none}
+.dt.cards tr{border-bottom:8px solid var(--bg)}
+.dt.dt.cards td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;text-align:right;border-right:0!important;min-width:0;max-width:none;overflow-wrap:anywhere}
+.dt.cards td[data-label]::before{content:attr(data-label);font-weight:700;color:#64748b;text-transform:uppercase;font-size:11px;text-align:left}
+.dt.cards td .pi,.dt.cards td .op{flex:1 1 140px;width:auto}
+}
 </style>
 
 <script>
@@ -497,7 +524,7 @@ html.mob .sp-t .sp-in{max-width:none}
 </aside>
 <main>
   <div id="mb-bar"><button type="button" id="mb-back">‹ Trang chủ</button><b id="mb-title">FITGON</b></div>
-  <div id="mb-hint">Xoay ngang điện thoại để xem và thao tác dễ hơn (nhớ tắt khóa xoay màn hình).</div>
+  <div id="mb-hint" style="display:none!important"></div>
   <header>
     <div>
       <h1 id="title">Bảng chấm công chi tiết</h1>
@@ -3276,7 +3303,7 @@ html.mob .sp-t .sp-in{max-width:none}
     var home = e.detail === 12, b = document.querySelector('nav [data-idx="' + e.detail + '"]');
     root.classList.toggle('mb-home', home);
     $('mb-title').textContent = home ? 'FITGON' : b.title;
-    orient(home ? 'portrait' : 'landscape');
+    
     window.scrollTo(0, 0);
     grid();
   });
@@ -4240,6 +4267,16 @@ __CLOSE_SCRIPT__
     box-shadow: 0 1px 0 rgba(15,23,42,.30), inset 0 2px 4px rgba(0,0,0,.22);
   }
   nav button, nav button:hover, nav button:active { box-shadow: none !important; transform: none !important; filter: none !important; }
+}
+@media screen and (max-width:900px){
+html,body{max-width:100%;-webkit-text-size-adjust:100%}
+body{padding:6px!important}
+img,video{max-width:100%}
+.container,.main-container{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:6px!important}
+input,select,textarea{font-size:16px!important}
+button{min-height:34px}
+.modal-content,.modal>div{max-width:96vw!important;max-height:92vh;overflow:auto}
+div:has(>table){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
     </style>
 </head>
@@ -5850,6 +5887,16 @@ __CLOSE_SCRIPT__
         body.fg-view table input, body.fg-view table select, body.fg-view table textarea,
         body.fg-view #productionModal input, body.fg-view #productionModal select, body.fg-view #productionModal textarea { pointer-events: none; }
         body.fg-view #addModelBtn, body.fg-view #undoBtn { opacity: .45; cursor: not-allowed; }
+@media screen and (max-width:900px){
+html,body{max-width:100%;-webkit-text-size-adjust:100%}
+body{padding:6px!important}
+img,video{max-width:100%}
+.container,.main-container{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:6px!important}
+input,select,textarea{font-size:16px!important}
+button{min-height:34px}
+.modal-content,.modal>div{max-width:96vw!important;max-height:92vh;overflow:auto}
+div:has(>table){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
     </style>
 </head>
 <body class="p-2 text-slate-800">
@@ -8162,6 +8209,16 @@ __CLOSE_SCRIPT__
   }
   nav button, nav button:hover, nav button:active { box-shadow: none !important; transform: none !important; filter: none !important; }
 }
+@media screen and (max-width:900px){
+html,body{max-width:100%;-webkit-text-size-adjust:100%}
+body{padding:6px!important}
+img,video{max-width:100%}
+.container,.main-container{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:6px!important}
+input,select,textarea{font-size:16px!important}
+button{min-height:34px}
+.modal-content,.modal>div{max-width:96vw!important;max-height:92vh;overflow:auto}
+div:has(>table){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
     </style>
 </head>
 <body class="readonly-mode">
@@ -9571,6 +9628,26 @@ __CLOSE_SCRIPT__
     var f=document.getElementById(id);if(f)f.addEventListener('load',syncRole);
   });
   window.addEventListener('fg-role',syncRole);
+})();
+</script>
+<script>
+/* Gắn tên cột cho từng ô để bảng hiện dạng thẻ trên màn hình dọc */
+(function(){
+  function run(){
+    document.querySelectorAll('table.dt:not(.sp-t)').forEach(function(t){
+      var h=t.tHead;
+      if(!h||h.rows.length!==1||h.querySelector('[colspan],[rowspan]'))return;
+      var names=[].map.call(h.rows[0].cells,function(c){return c.textContent.trim()});
+      t.classList.add('cards');
+      [].forEach.call(t.tBodies,function(b){[].forEach.call(b.rows,function(r){
+        if(r.cells.length!==names.length)return;
+        [].forEach.call(r.cells,function(c,i){if(names[i]&&c.getAttribute('data-label')!==names[i])c.setAttribute('data-label',names[i])});
+      })});
+    });
+  }
+  var w;
+  new MutationObserver(function(){clearTimeout(w);w=setTimeout(run,60)}).observe(document.querySelector('main'),{childList:true,subtree:true});
+  run();
 })();
 </script>
 </body>
