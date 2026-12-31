@@ -469,6 +469,18 @@ main{padding:10px!important}
 .dt.cards td[data-label]::before{content:attr(data-label);font-weight:700;color:#64748b;text-transform:uppercase;font-size:11px;text-align:left}
 .dt.cards td .pi,.dt.cards td .op{flex:1 1 140px;width:auto}
 }
+/* iPhone: không cho trang rộng hơn màn hình, thu gọn bảng chấm công */
+html.mob body,html.mob main{width:100%;max-width:100vw;min-width:0;overflow-x:hidden}
+html.mob #mb-grid,html.mob .hm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.mob .hm-cols{grid-template-columns:minmax(0,1fr)}
+html.mob #mb-grid button,html.mob .hm-stats button,html.mob .hm-cols>*{min-width:0;overflow-wrap:break-word}
+@media screen and (max-width:950px){
+#tb th,#tb td{min-width:26px;height:36px;font-size:11px}
+#tb th.name,#tb td.name{min-width:76px;max-width:84px;padding:0 4px;font-size:10px;white-space:normal}
+#tb th.info,#tb td.info{min-width:44px;font-size:10px;padding:0 2px}
+#tb .sum{min-width:44px;font-size:10px}
+#tb .c{min-width:24px;height:24px;font-size:10px}
+}
 </style>
 
 <script>
@@ -9680,6 +9692,7 @@ __CLOSE_SCRIPT__
   function later(){clearTimeout(timer);timer=setTimeout(all,150)}
   watch(document);
   addEventListener('resize',later);
+  addEventListener('orientationchange',function(){setTimeout(all,500)});
   document.addEventListener('load',later,true);
 })();
 </script>
